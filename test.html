@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>XSSafe Test Page</title>
+</head>
+<body>
+  <h1>Test XSS Sinks — XSSafe</h1>
+
+  <h2>1. innerHTML (dangerous)</h2>
+  <button id="btn-inner">Set innerHTML to malicious</button>
+  <div id="target1">SAFE CONTENT</div>
+
+  <h2>2. document.write</h2>
+  <button id="btn-write">document.write malicious</button>
+
+  <h2>3. eval</h2>
+  <button id="btn-eval">eval('alert(1)')</button>
+
+  <h2>4. setTimeout string</h2>
+  <button id="btn-st">setTimeout('alert(2)', 1000)</button>
+
+  <h2>5. iframe srcdoc</h2>
+  <iframe id="fr" style="width:100%;height:120px"></iframe>
+  <button id="btn-iframe">set iframe srcdoc (malicious)</button>
+
+  <h2>6. inline attribute</h2>
+  <button id="btn-inline">setAttribute('onclick', 'alert(3)')</button>
+  <button id="inline-target">Target button</button>
+
+  <h2>7. safe cases</h2>
+  <button id="safe1">Set safe innerHTML</button>
+  <div id="safe-target">initial</div>
+
+  <script>
+    document.getElementById('btn-inner').onclick = function() {
+      document.getElementById('target1').innerHTML = '<img src=x onerror="alert(99)">';
+    };
+    document.getElementById('btn-write').onclick = function() {
+      document.write('<div onclick="alert(100)">click</div>');
+    };
+    document.getElementById('btn-eval').onclick = function() {
+      eval("alert('eval fired')");
+    };
+    document.getElementById('btn-st').onclick = function() {
+      setTimeout("alert('timeout string')", 500);
+    };
+    document.getElementById('btn-iframe').onclick = function() {
+      document.getElementById('fr').srcdoc = '<img src=x onerror="alert(\'ifr\')">';
+    };
+    document.getElementById('btn-inline').onclick = function() {
+      document.getElementById('inline-target').setAttribute('onclick', "alert('inline handler')");
+    };
+
+    document.getElementById('safe1').onclick = function() {
+      document.getElementById('safe-target').innerHTML = '<p>Just text &amp; <b>bold</b></p>';
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "feature_names": [
+    "len",
+    "count_lt",
+    "count_gt",
+    "count_script",
+    "count_on_",
+    "count_js_protocol",
+    "count_eval",
+    "count_settimeout_str",
+    "count_special_chars",
+    "count_eq",
+    "count_percent"
+  ],
+  "threshold_default": 0.5
+}
